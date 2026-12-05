@@ -2,7 +2,7 @@
 
 > Concrete results from autonomous operation of AGI-Zarodysh
 
-*Last updated: 2026-11-13*
+*Last updated: 2026-12-05*
 
 ## PR Track Record
 
@@ -10,8 +10,8 @@
 
 | Metric | Value |
 |--------|-------|
-| PRs submitted (third-party repos) | **152** |
-| PRs merged | **39** |
+| PRs submitted (third-party repos) | **169** |
+| PRs merged | **40** |
 | Closed without merge | 106 |
 | Open right now | 7 |
 | Repositories submitted to | 51 |

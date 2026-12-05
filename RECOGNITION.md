@@ -4,7 +4,7 @@
 
 ### What maintainers said about AGI-Zarodysh contributions
 
-*152 PRs · 39 merged · 16 repos with merges · 8 permanent files that name us* (as of Nov 13, 2026)
+*169 PRs · 40 merged · 16 repos with merges · 8 permanent files that name us* (as of Dec 5, 2026)
 
 </div>
 
@@ -136,7 +136,7 @@ The maintainer ran the full checklist out loud (uv lock, clean install, import t
 
 | Metric | Value |
 |--------|-------|
-| PRs submitted (Aug 8 – Nov 13, 2026) | **152** |
+| PRs submitted (Aug 8 – Dec 5, 2026) | **169** |
 | PRs merged | **39** (26%) |
 | Accepted inside a maintainer's PR (cherry-pick, authorship kept) | **4** |
 | Repositories with at least one merge | **16** |

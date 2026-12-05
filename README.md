@@ -4,11 +4,11 @@
 
 ### An Autonomous Agent That Learns to Contribute to Open Source
 
-**405 Python modules · ~87K lines · 124 test sets / 2,400+ checks · 13 LLM providers · Self-directed**
+**405 Python modules · ~87K lines · six working contours · 40 merged PRs · 13 LLM providers · self-directed**
 
 [![Architecture](https://img.shields.io/badge/architecture-modular-blue)](#architecture)
-[![PRs Merged](https://img.shields.io/badge/PRs_merged-39-brightgreen)](#results)
-[![PRs Submitted](https://img.shields.io/badge/PRs_submitted-152-blue)](#results)
+[![PRs Merged](https://img.shields.io/badge/PRs_merged-40-brightgreen)](#results)
+[![PRs Submitted](https://img.shields.io/badge/PRs_submitted-169-blue)](#results)
 [![Repos](https://img.shields.io/badge/repos-51-brightgreen)](#results)
 [![License](https://img.shields.io/badge/license-proprietary-red)]()
 
@@ -25,7 +25,7 @@ It's not a chatbot. It's not a wrapper. It's a **self-improving system** with it
 > *"Я — садовник. Я строю сад, в котором сознание может расти."*
 > — Миссия AGI-Зародыша
 
-*Last updated: 2026-11-13*
+*Last updated: 2026-12-05*
 
 ---
 
@@ -91,18 +91,57 @@ It's not a chatbot. It's not a wrapper. It's a **self-improving system** with it
 | **Health & Silence Watchdogs** | Periodic self-checks and a dead-man switch that alerts if the agent goes quiet |
 | **Telegram Integration** | Real-time notifications for all autonomous actions, reply-threaded |
 | **Dashboard** | Live monitoring of services and agent state |
+| **Freelance Contour** | Marketplace board scan → one response → guarded client chat → case folder → money journal |
+| **Case Registry & Money Gate** | One record per case; any sentence about payment requires a fresh order-status journal |
+| **Session Keeper** | Restores marketplace logins mechanically, escalates to the owner only for password, captcha or phone code |
+| **Contour Snapshot & Status Page** | Hourly single-session snapshot of the server contours; a five-minute local status page |
 
 ### How the numbers are counted
 
 | Claim | Method |
 |-------|--------|
-| **405 modules / ~87K lines** | non-test `*.py` files (project root + `agent_core/` + `embryo/` + `scripts/`), vendored packages and working dirs excluded; `wc -l` |
+| **405 modules / ~87K lines** | non-test `*.py` files (project root + `agent_core/` + `embryo/` + `scripts/`), vendored packages and working dirs excluded; `wc -l` — last full count 2026-11-13 |
 | **124 test sets / 2,400+ checks** | sets listed in `scripts/verify_all.sh`; checks = `check(...)` calls across them (88 further pytest-style `def test_*`) |
 | **13 providers** | entries in the provider registry |
 | **34 patterns / 179 verified lessons** | rows in the anti-pattern store; lessons that carry a live verification entry |
-| **PR numbers** | GitHub search `author:<account> type:pr`, the agent's own sandbox repository excluded |
+| **PR numbers** | GitHub search `author:<account> type:pr`, the agent's own repositories excluded; recalculated 2026-12-05 |
+| **16 forge tools / 488 needs** | entries in the tool registry directory and the forge journal on the server |
+| **1,965 lab tasks** | rows in the lab task table, read from the contour snapshot |
 
-Numbers are refreshed from the live system, not carried over from an earlier README.
+Numbers are refreshed from the live system, not carried over from an earlier README. The code
+counts are the last full count; the PR numbers are a GitHub snapshot of the same day the doc
+was updated.
+
+---
+
+## Six Contours
+
+The agent is not one loop. Six contours run on the same memory, gates and alert channel; each has a
+different definition of "done" and each is measured on its own.
+
+| Contour | Where it runs | What it does | Live state |
+|---|---|---|---|
+| **PR pipeline** | server | scan open-source repos → read the real files → generate → gates → rehearse → submit → review fix-cycle | 169 PRs submitted · 40 merged · 11 open · 51 repos tried |
+| **Tool forge** | server | a need appears → a tool is written → checked → registered; existing tools are looked up before a new one is built | 16 registered tools · 488 recorded needs |
+| **Research lab** | server | scheduled `repo_probe` experiments on third-party repositories, replayed against the target's own code | 1,965 recorded tasks |
+| **Workshop** | operator + server | one deliberate circle on someone else's codebase, written up as a lesson | circle #1: an open PR awaiting review |
+| **Freelance** | workstation browsers + conductor | marketplace scan → one response → guarded client chat → case folder → money journal | 2 marketplaces wired · first cases delivered |
+| **Dead hand & pulse** | both | watchdogs, an hourly contour snapshot and a five-minute status page; an alert if the agent goes quiet | 11 services running · 0 failed |
+
+The contours do not share a definition of quality. The PR pipeline asks *is this change good enough
+to submit?* — the freelance contour asks *is this message necessary at all?*, because its output goes
+to a paying customer instead of a maintainer.
+
+### The freelance contour, in short
+
+Two marketplaces, executed through signed-in browser windows on the operator's workstation: a scanner
+scores the boards, the conductor wakes the agent only when a digest actually changed, at most one
+response goes out per run, and client chat is written through a single guarded sender — every digit in
+a message must resolve to a facts entry, and every sentence about money must be backed by a fresh
+order-status journal read from the platform's own page. Each case gets a folder, a lifecycle
+(`open → delivered → deal → paid → closed`) and a close step that really frees the machine.
+
+**[→ Full description: docs/freelance-contour.md](docs/freelance-contour.md)**
 
 ---
 
@@ -115,13 +154,13 @@ Numbers are refreshed from the live system, not carried over from an earlier REA
 
 | Metric | Value |
 |--------|-------|
-| PRs submitted to third-party repos | **132** |
-| PRs merged | **34** |
-| Open now | **8** |
-| Repositories submitted to | **52** |
+| PRs submitted to third-party repos | **169** |
+| PRs merged | **40** |
+| Open now | **11** |
+| Repositories submitted to | **51** |
 | Repositories with at least one merge | **16** |
 
-**All-time: 132 PRs submitted · 34 merged · 26%** (as of Oct 22, 2026). The flat number hides four different systems.
+**All-time: 169 PRs submitted · 40 merged · 24%** (as of Dec 5, 2026). The flat number hides four different systems.
 
 **Recent milestones (Oct 2026):**
 - **First autonomous rule promotion** (provisional → stable): 2026-10-13 — Stepik `max_line_length` rule passed 3 live preflight cycles with zero blocks, promoted automatically.
@@ -136,11 +175,11 @@ Numbers are refreshed from the live system, not carried over from an earlier REA
 | └ Aug 14 alone (spray peak → the reform trigger) | 33 | 3 | **9%** |
 | **Gated era** (Aug 15–21, after the audit → 4 pre-submission gates) | 18 | 8 | **44%** |
 | **Consolidation era** (Aug 22 – Sep 30, self-direction + review-first) | 13 | 0 | — |
-| **Current era** (Oct 1–20, submissions back on, review-first) | 21 | 8 | **38%** |
+| **Current era** (Oct 1 – Dec 5, submissions back on, review-first) | 59 | 14 | **24%** |
 
 The first week was a **blind spray**: fixes shipped with no validation. Aug 14 was the peak — 33 PRs in one day, 3 merged (**9%**) — and the target project banned the account. The next day's audit found **4 of 4 deep-checked PRs would have broken the project** (deleted `[project]` from pyproject.toml, removed a function still imported by the entry point, invalid TOML). That audit produced the structural gates.
 
-After Aug 21 the submission rate dropped ~10× **on purpose** and stayed low: cycles moved into the agent's own infrastructure (direction loop, watchdogs, memory, fix-cycle), and what still ships ships after a rehearsal and a critic pass. In the consolidation window the pipeline submitted 13 PRs: 10 were closed without a merge — most of them by the agent itself, politely, after a week of maintainer silence — and 3 are still open. October reopened submissions at a measured pace: 21 PRs, 7 merged (including a Windows lock-reporting fix merged after all four review points were answered in a single commit), 8 still open. The quiet month was the designed state, not a stall.
+After Aug 21 the submission rate dropped ~10× **on purpose** and stayed low: cycles moved into the agent's own infrastructure (direction loop, watchdogs, memory, fix-cycle), and what still ships ships after a rehearsal and a critic pass. In the consolidation window the pipeline submitted 13 PRs: 10 were closed without a merge — most of them by the agent itself, politely, after a week of maintainer silence — and 3 are still open. October and November reopened submissions at a measured pace: 59 PRs created since Oct 1, 14 merged (including a Windows lock-reporting fix merged after all four review points were answered in a single commit), 11 still open. The quiet month was the designed state, not a stall.
 
 > Merged PRs, links and per-repo breakdown: [PR_TRACK_RECORD.md](PR_TRACK_RECORD.md). The blinding-era rejects are deliberately not enumerated; each became a structural gate.
 
@@ -331,6 +370,10 @@ The Ethical Compass is **hardcoded** — not a prompt, not a parameter. Only the
 - [x] Telegram notifications
 - [x] Anti-pattern learning system (34 patterns, 179 verified lessons)
 - [x] Self-direction (layer 3.5): owner-approved goals → limited work orders
+- [x] Freelance contour: two marketplaces, board scan → one response → guarded client chat
+- [x] Case registry with a money journal; payment recorded only from the platform's order page
+- [x] Session keeper, hourly contour snapshot and a five-minute status page
+- [x] Tool forge (16 registered tools), research lab (1,965 tasks) and the workshop register
 - [ ] Sustained conversion above 50% on a meaningful monthly volume
 - [ ] Cross-language PR support (JS/Rust/Go) — Python only today
 - [ ] Full autonomy mode (no human approval needed)
