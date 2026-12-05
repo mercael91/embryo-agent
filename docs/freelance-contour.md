@@ -117,6 +117,21 @@ bug, and the self-check flags it.
 - **Alert discipline** — deduplication per condition per half-day, a reminder with "open for N
   hours", and an undelivered-alert journal, because the alert channel itself can be down.
 
+## Track record (anonymised)
+
+Four real cases from the first weeks, named by the kind of work rather than by client. Amounts,
+order numbers, client names and payment status are deliberately absent.
+
+| Case | Kind of work | Response → delivered | Our messages in the chat | Outcome |
+|---|---|---|---|---|
+| A | booking-slot watcher for a venue (API poll + Windows scheduler + watchdog) | 6 days | 4 | delivered |
+| B | browser-game automation on the customer's own account | — | 7 | closed: the customer stopped answering after access was handed over |
+| C | member parser for two public Telegram chats (Excel + CSV) | — | 3 | awaiting the customer's decision on price |
+| D | structural diff of a 3-page PDF, byte size and stream layout preserved | — | 2 | declined the part that would have modified a tax document; offered an analysis instead |
+
+Two things this table shows better than any claim: the contour answers *fewer* times than it
+scans, and it says no when the request crosses a line — a declined case is a working case.
+
 ## What it deliberately does not do
 
 - It does not read email. Invoices and platform notifications are outside its field of view today.
@@ -125,6 +140,8 @@ bug, and the self-check flags it.
 - It does not chase silence: no follow-up after a delivered message unless the customer writes first.
 - It does not keep price or market history — boards are snapshots, not a time series.
 - It does not claim money it cannot point to on the platform's order page.
+- It does not push tools from the forge into client work automatically: a tool reaches the freelance
+  contour only when the operator installs it, so an experiment cannot touch a paying case.
 
 ## Lessons
 

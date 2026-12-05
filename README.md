@@ -10,7 +10,8 @@
 [![PRs Merged](https://img.shields.io/badge/PRs_merged-40-brightgreen)](#results)
 [![PRs Submitted](https://img.shields.io/badge/PRs_submitted-169-blue)](#results)
 [![Repos](https://img.shields.io/badge/repos-51-brightgreen)](#results)
-[![License](https://img.shields.io/badge/license-proprietary-red)]()
+[![Docs](https://img.shields.io/badge/docs-MIT-green)](#licensing)
+[![Code](https://img.shields.io/badge/code-proprietary-red)](#licensing)
 
 </div>
 
@@ -343,6 +344,20 @@ The Ethical Compass is **hardcoded** — not a prompt, not a parameter. Only the
 ```
 
 ---
+
+## Licensing
+
+Two different things live under one name:
+
+- **This repository is documentation only** — README, ARCHITECTURE, the PR record, the recognition
+  page and `docs/`. That text is published under the MIT license ([LICENSE](LICENSE)).
+- **The agent's source code is not published.** It stays closed, and its claims are published as
+  claims you can check: every merged PR in [PR_TRACK_RECORD.md](PR_TRACK_RECORD.md) links to a real
+  pull request on someone else's repository, and the contour state comes from a snapshot rather than
+  from a story.
+
+The MIT badge applies to the docs. A proprietary badge next to a closed codebase is not a
+contradiction — it is the actual split.
 
 ## Tech Stack
 
