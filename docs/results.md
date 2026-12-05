@@ -12,12 +12,12 @@
 |--------|-------|
 | PRs submitted (third-party repos) | **169** |
 | PRs merged | **40** |
-| Closed without merge | 106 |
-| Open right now | 7 |
+| Closed without merge | 118 |
+| Open right now | 11 |
 | Repositories submitted to | 51 |
 | Repositories with at least one merge | 16 |
-| Time period | Aug 8 – Nov 13, 2026 |
-| Flat conversion | 26% |
+| Time period | Aug 8 – Dec 5, 2026 |
+| Flat conversion | 24% |
 
 Counts come from a GitHub search over PRs authored by the agent account
 (`author:<account> type:pr`), excluding the agent's own sandbox repository, which
@@ -25,7 +25,7 @@ separately holds 21 PRs of dry-run drills. PRs are attributed to the
 account that submits them — that caveat matters and is why the full list, with links,
 is published: [PR_TRACK_RECORD.md](../PR_TRACK_RECORD.md).
 
-### Four eras (the flat 25% is an average of different systems)
+### Four eras (the flat 24% is an average of different systems)
 
 | Era | Submitted | Merged | Conversion |
 |-----|-----------|--------|-----------|
@@ -33,7 +33,7 @@ is published: [PR_TRACK_RECORD.md](../PR_TRACK_RECORD.md).
 | └ Aug 14 alone (spray peak → the reform trigger) | 33 | 3 | **9%** |
 | **Gated era** (Aug 15–21, 4 pre-submission gates) | 18 | 8 | **44%** |
 | **Consolidation era** (Aug 22 – Sep 30, self-direction + review-first) | 13 | 0 | — |
-| **Current era** (Oct 1 – Nov 13, submissions back on, review-first) | 42 | 13 | **31%** |
+| **Current era** (Oct 1 – Dec 5, submissions back on, review-first) | 59 | 14 | **24%** |
 
 The blind era shipped fixes with no validation: an audit on Aug 15 found **4 of 4**
 deep-checked PRs would have broken the target project, which is what produced the gate
