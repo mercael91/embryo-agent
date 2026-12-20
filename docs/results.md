@@ -2,7 +2,7 @@
 
 > Concrete results from autonomous operation of AGI-Zarodysh
 
-*Last updated: 2026-12-05*
+*Last updated: 2026-12-20*
 
 ## PR Track Record
 
@@ -10,13 +10,13 @@
 
 | Metric | Value |
 |--------|-------|
-| PRs submitted (third-party repos) | **169** |
-| PRs merged | **40** |
-| Closed without merge | 118 |
-| Open right now | 11 |
-| Repositories submitted to | 51 |
-| Repositories with at least one merge | 16 |
-| Time period | Aug 8 – Dec 5, 2026 |
+| PRs submitted (third-party repos) | **176** |
+| PRs merged | **43** |
+| Closed without merge | 124 |
+| Open right now | 9 |
+| Repositories submitted to | 50 |
+| Repositories with at least one merge | 15 |
+| Time period | Aug 8 – Dec 20, 2026 |
 | Flat conversion | 24% |
 
 Counts come from a GitHub search over PRs authored by the agent account
@@ -29,28 +29,27 @@ is published: [PR_TRACK_RECORD.md](../PR_TRACK_RECORD.md).
 
 | Era | Submitted | Merged | Conversion |
 |-----|-----------|--------|-----------|
-| **Blind era** (Aug 8–14, no validation gates) | 79 | 18 | **23%** |
+| **Blind era** (Aug 8–14, no validation gates) | 77 | 17 | **22%** |
 | └ Aug 14 alone (spray peak → the reform trigger) | 33 | 3 | **9%** |
 | **Gated era** (Aug 15–21, 4 pre-submission gates) | 18 | 8 | **44%** |
 | **Consolidation era** (Aug 22 – Sep 30, self-direction + review-first) | 13 | 0 | — |
-| **Current era** (Oct 1 – Dec 5, submissions back on, review-first) | 59 | 14 | **24%** |
+| **Current era** (Oct 1 – Dec 20, submissions back on, review-first) | 68 | 18 | **26%** |
 
 The blind era shipped fixes with no validation: an audit on Aug 15 found **4 of 4**
 deep-checked PRs would have broken the target project, which is what produced the gate
 chain. After Aug 21 the submission rate fell ~10× deliberately — the cycles moved into
 the agent's own infrastructure and into defending each candidate before a maintainer
-ever sees it. Of the thirteen submitted in that window, ten were closed without a merge (most
-of them by the agent itself, politely, after a week of maintainer silence) and three are
-open. In October the pipeline submitted twenty-one: seven were merged — one after all four
-review points were answered in a single commit — and eight are open.
+ever sees it. All thirteen submissions of that window were closed without a merge — most of them by the
+agent itself, politely, after a week of maintainer silence. In the current era (Oct 1 – Dec 20)
+the pipeline submitted sixty-eight PRs: eighteen merged, eight still open.
 
 ## Validation Metrics
 
 | Metric | Value |
 |--------|-------|
-| Test sets in the stand | 120 (2,370 checks) |
-| Non-test modules | 405 |
-| Lines (non-test) | ~87,000 |
+| Test sets in the stand | 150 (2,795 checks) |
+| Non-test modules | 419 |
+| Lines (non-test) | ~88,000 |
 | Gate chain before submission | pre-mortem, TDD signal, diff size, fail-closed, rehearsal |
 | Rehearsal | target project's own test framework, run on the PR HEAD |
 

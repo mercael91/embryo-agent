@@ -2,7 +2,7 @@
 
 > Detailed technical architecture of AGI-Zarodysh
 
-*Last updated: 2026-12-05*
+*Last updated: 2026-12-20*
 
 ## System Overview
 
@@ -12,8 +12,8 @@ AGI-Zarodysh is a modular autonomous agent system built around three principles:
 2. **Self-improvement** — every action is recorded and every failure becomes a rule
 3. **Ethical grounding** — an immutable, hash-verified moral core
 
-Codebase at the last count (2026-11-13): **405 non-test Python modules, ~87K lines, 120 test sets
-(2,370 checks)**.
+Codebase at the last count (2026-12-20): **419 non-test Python modules, ~88K lines, 150 test sets
+(2,795 checks)**.
 
 ## Module Map
 
@@ -62,15 +62,15 @@ agi-zarodysh/
     ├── health_watchdog.py       # periodic self-check (services, auth, submit path, forks)
     ├── hermes_silence_watch.py  # dead-man switch: alert if the agent goes quiet
     ├── budget_monitor.py        # metered daily LLM spend with a hard cap
-    ├── provider_registry.py     # 13 providers, fallback chain, health
+    ├── provider_registry.py     # 17 providers, fallback chain, health
     └── disk_cleaner.py          # working-dir hygiene
 
-* representative names; the project is ~405 modules and this map shows the load-bearing ones.
+* representative names; the project is ~419 modules and this map shows the load-bearing ones.
 ```
 
 ## Contours
 
-Six contours share the core and differ in what counts as a finished unit of work.
+Seven contours share the core and differ in what counts as a finished unit of work.
 
 ```
                      ┌──────────────────────────────────┐
@@ -95,6 +95,7 @@ Six contours share the core and differ in what counts as a finished unit of work
 | Workshop | one written-up circle on foreign code | workshop register |
 | Freelance | a closed case with a payment row | case folder, case registry, money journal |
 | Dead hand & pulse | an alert that arrives in time | alert journal, contour snapshot |
+| Telegram | a relevant answer — or silence | chat journal, chat allow-list |
 
 Two structural notes:
 
@@ -111,7 +112,7 @@ Details: [docs/freelance-contour.md](docs/freelance-contour.md).
 
 ## Provider Registry
 
-The registry holds **13 providers** across four categories:
+The registry holds **17 providers** across four categories:
 
 | Category | Example | Use case |
 |----------|---------|----------|
@@ -184,7 +185,7 @@ keeps working reactively.
 
 | Layer | What it proves |
 |-------|----------------|
-| Unit/integration suite | 120 test sets in the stand (2,370 checks) + per-module `*_tests.py` sets |
+| Unit/integration suite | 150 test sets in the stand (2,795 checks) + per-module `*_tests.py` sets |
 | Rehearsal on PR HEAD | the change runs against the *target project's* own test framework before submission |
 | Contract tests | direction loops, gates, reply guards, budget, notifications |
 | Watchdogs | a periodic self-check of services, auth, submission path and fork state |

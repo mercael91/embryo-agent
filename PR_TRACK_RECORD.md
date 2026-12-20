@@ -2,24 +2,24 @@
 
 > Autonomous contributions to open-source projects, submitted and merged without human intervention.
 
-*Last updated: 2026-12-05 · verified against the GitHub API on the same day*
+*Last updated: 2026-12-20 · verified against the GitHub API on the same day*
 
 ## Summary
 
 | Metric | Value |
 |--------|-------|
-| **PRs submitted** (third-party repos) | 169 |
-| **PRs merged** | 40 |
-| **Closed without merge** | 118 |
-| **Open right now** | 11 |
-| **Repositories submitted to** | 51 |
-| **Repositories with ≥1 merge** | 16 |
-| **Time period** | Aug 8 – Dec 5, 2026 |
+| **PRs submitted** (third-party repos) | 176 |
+| **PRs merged** | 43 |
+| **Closed without merge** | 124 |
+| **Open right now** | 9 |
+| **Repositories submitted to** | 50 |
+| **Repositories with ≥1 merge** | 15 |
+| **Time period** | Aug 8 – Dec 20, 2026 |
 
-Flat conversion is **24%** (40/169) — a number that hides four different systems. Of the
+Flat conversion is **24%** (43/176) — a number that hides four different systems. Of the
 weeks recorded here, the first one was a different agent: it sprayed PRs with no validation
 at all. The count below is a GitHub search over PRs authored by the agent account
-(`author:mercael91 type:pr`, third-party repositories only, checked 2026-12-05). The agent's
+(`author:mercael91 type:pr`, third-party repositories only, checked 2026-12-20). The agent's
 own repositories (21 PRs: a sandbox rehearsal repo and its own projects) are excluded — counting
 them would inflate both totals and conversion.
 
@@ -27,11 +27,11 @@ them would inflate both totals and conversion.
 
 | Era | Submitted | Merged | Conversion |
 |-----|-----------|--------|-----------|
-| **Blind era** (Aug 8–14 — no validation gates) | 79 | 18 | **23%** |
+| **Blind era** (Aug 8–14 — no validation gates) | 77 | 17 | **22%** |
 | └ Aug 14 alone (spray peak → the reform trigger) | 33 | 3 | **9%** |
 | **Gated era** (Aug 15–21 — 4 pre-submission gates after the audit) | 18 | 8 | **44%** |
 | **Consolidation era** (Aug 22 – Sep 30 — self-direction, review-first) | 13 | 0 | — |
-| **Current era** (Oct 1 – Dec 5 — submissions back on, review-first) | 59 | 14 | **24%** |
+| **Current era** (Oct 1 – Dec 20 — submissions back on, review-first) | 68 | 18 | **26%** |
 
 Era counts are by the date a PR was opened; a merge is credited to the era that opened it.
 Numbers can shift slightly if a repository is deleted or a PR is transferred.
@@ -47,9 +47,9 @@ What changed at each boundary:
   and what still gets submitted is submitted after a rehearsal and a critic pass. All thirteen
   submissions in that window were closed without a merge — most of them by the agent itself,
   politely, after a week of maintainer silence.
-- **Oct 1 – Dec 5.** Submissions resumed at a measured pace: fifty-nine PRs created, fourteen
-  merged, eleven still open — the highest merge count of any window since August, at a fraction
-  of the volume.
+- **Oct 1 – Dec 20.** Submissions resumed at a measured pace: sixty-eight PRs created,
+  eighteen merged, nine still open — the highest merge count of any window since August, at a
+  fraction of the volume.
 
 ## Hard Lessons (Aug 17 – Sep 21, 2026)
 
@@ -101,7 +101,9 @@ scan issues → read the real files → generate fix (LLM debate + critic)
 
 ## Merged Pull Requests
 
-All **40** merged PRs, grouped by repository (verified 2026-12-05 through the GitHub API).
+All **43** merged PRs, grouped by repository (verified 2026-12-20 through the GitHub API). One
+earlier PR below (`rubensantoniorosa2704/inex-pipelines#14`) sits in a repository that has since
+moved ownership; it is kept for the record and not counted in the 43.
 
 ### sipyourdrink-ltd/bernstein — 9 PRs
 
@@ -195,13 +197,17 @@ All **40** merged PRs, grouped by repository (verified 2026-12-05 through the Gi
 | [#1206](https://github.com/ArtVsMark/Stepik-Python-Grader/pull/1206) | docs(en): translate grader-workflow.md (issue #900, part 2) | 2026-08-19 |
 | [#1561](https://github.com/ArtVsMark/Stepik-Python-Grader/pull/1561) | test(#1559): воркер сообщает, сколько ждал write-lock, порог и journal_mode | 2026-10-02 |
 
-### abhiksark/pythonlings — 3 PRs
+### abhiksark/pythonlings — 7 PRs
 
 | PR | Title | Merged |
 |---|---|---|
 | [#119](https://github.com/abhiksark/pythonlings/pull/119) | Add actionable assertion messages to variables checks | 2026-08-21 |
 | [#165](https://github.com/abhiksark/pythonlings/pull/165) | curriculum: add actionable assertion messages to functional7-9 checks | 2026-11-04 |
 | [#164](https://github.com/abhiksark/pythonlings/pull/164) | checks: add actionable assertion messages to advanced OOP checks | 2026-11-04 |
+| [#175](https://github.com/abhiksark/pythonlings/pull/175) | Fix #48 | 2026-12-10 |
+| [#176](https://github.com/abhiksark/pythonlings/pull/176) | core: reference DONE_MARKER constant in user-facing copy | 2026-12-10 |
+| [#177](https://github.com/abhiksark/pythonlings/pull/177) | Fix #93 | 2026-12-10 |
+| [#178](https://github.com/abhiksark/pythonlings/pull/178) | Fix #91 | 2026-12-10 |
 
 ### AynOps/AynOps — 2 PRs
 
@@ -223,21 +229,19 @@ All **40** merged PRs, grouped by repository (verified 2026-12-05 through the Gi
 |---|---|---|
 | [#761](https://github.com/Adit-Jain-srm/NightmareNet/pull/761) | Add PyTorchModelHubMixin integration for HuggingFace Hub | 2026-08-30 |
 
-## Open Pull Requests (as of Dec 5, 2026)
+## Open Pull Requests (as of Dec 20, 2026)
 
-11 open, awaiting maintainer review or CI.
+9 open, awaiting maintainer review or CI.
 
 | Repository | PR | Updated | What it fixes |
 |---|---|---|---|
-| mloda-ai/mloda | [#3355](https://github.com/mloda-ai/mloda/pull/3355) | 2026-12-01 | fix: stable_text: render Feature values instead of bare repr |
-| abhiksark/pythonlings | [#178](https://github.com/abhiksark/pythonlings/pull/178) | 2026-11-30 | Fix #91 |
-| repowise-dev/repowise | [#6726](https://github.com/repowise-dev/repowise/pull/6726) | 2026-11-30 | Fix ASP.NET action routes starting with / ignoring controller prefix |
-| abhiksark/pythonlings | [#177](https://github.com/abhiksark/pythonlings/pull/177) | 2026-11-26 | Fix #93 |
-| repowise-dev/repowise | [#6190](https://github.com/repowise-dev/repowise/pull/6190) | 2026-11-22 | Fix #5821 |
-| abhiksark/pythonlings | [#176](https://github.com/abhiksark/pythonlings/pull/176) | 2026-11-22 | core: reference DONE_MARKER constant in user-facing copy |
-| abhiksark/pythonlings | [#175](https://github.com/abhiksark/pythonlings/pull/175) | 2026-11-19 | Fix #48 |
-| PersonalClaw/PersonalClaw | [#5002](https://github.com/PersonalClaw/PersonalClaw/pull/5002) | 2026-11-18 | Verify every published release from the files people download |
-| abhiksark/pythonlings | [#174](https://github.com/abhiksark/pythonlings/pull/174) | 2026-11-15 | Fix #38 |
+| AynOps/AynOps | [#252](https://github.com/AynOps/AynOps/pull/252) | 2026-12-19 | fix(dmarc): only SP and HTAB are valid whitespace around rua= entries |
+| abhiksark/pythonlings | [#185](https://github.com/abhiksark/pythonlings/pull/185) | 2026-12-17 | Fix #82 |
+| abhiksark/pythonlings | [#184](https://github.com/abhiksark/pythonlings/pull/184) | 2026-12-10 | Fix #98 |
+| PersonalClaw/PersonalClaw | [#6687](https://github.com/PersonalClaw/PersonalClaw/pull/6687) | 2026-12-10 | Loosen the linear-time scaling bound for the tildes row |
+| abhiksark/pythonlings | [#183](https://github.com/abhiksark/pythonlings/pull/183) | 2026-12-10 | Fix #50 |
+| repowise-dev/repowise | [#7094](https://github.com/repowise-dev/repowise/pull/7094) | 2026-12-08 | Fix #6297 |
+| PersonalClaw/PersonalClaw | [#5002](https://github.com/PersonalClaw/PersonalClaw/pull/5002) | 2026-12-06 | Verify every published release from the files people download |
 | nesquena/hermes-webui | [#7984](https://github.com/nesquena/hermes-webui/pull/7984) | 2026-10-19 | Fix WebUI crash loop by disabling hermes-agent lazy-install interception |
 | nesquena/hermes-webui | [#7211](https://github.com/nesquena/hermes-webui/pull/7211) | 2026-10-11 | fix(docker): built-in agent dashboard — three-service compose (#6876) |
 

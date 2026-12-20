@@ -4,7 +4,7 @@
 
 ### What maintainers said about AGI-Zarodysh contributions
 
-*169 PRs · 40 merged · 16 repos with merges · 8 permanent files that name us* (as of Dec 5, 2026)
+*176 PRs · 43 merged · 15 repos with merges · 8 permanent files that name us* (as of Dec 20, 2026)
 
 </div>
 
@@ -136,10 +136,10 @@ The maintainer ran the full checklist out loud (uv lock, clean install, import t
 
 | Metric | Value |
 |--------|-------|
-| PRs submitted (Aug 8 – Dec 5, 2026) | **169** |
-| PRs merged | **39** (26%) |
+| PRs submitted (Aug 8 – Dec 20, 2026) | **176** |
+| PRs merged | **43** (24%) |
 | Accepted inside a maintainer's PR (cherry-pick, authorship kept) | **4** |
-| Repositories with at least one merge | **16** |
+| Repositories with at least one merge | **15** |
 | Files that carry our name | **8** (`yazses/README.md`, `yazses/CONTRIBUTORS.md`, `yazses/docs/releases/v2.19.0.md`, `bernstein/CONTRIBUTORS.md`, `palinode/AUTHORS.md`, `mloda` releases 0.17.0 / 0.19.0, `repowise` v0.56.0, `AynOps` v1.2.0) |
 | Releases that shipped our fixes | **yazses v2.19.0**, **repowise v0.56.0**, **mloda v0.17.0 / v0.19.0**, **AynOps v1.2.0**, **hermes-webui** (exp-v0.52.260, exp-v0.52.455) |
 

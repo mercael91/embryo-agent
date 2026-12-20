@@ -2,328 +2,310 @@
 
 # 🧬 AGI-Zarodysh
 
-### An Autonomous Agent That Learns to Contribute to Open Source
+### An autonomous agent that learns to contribute to open source
 
-**405 Python modules · ~87K lines · six working contours · 40 merged PRs · 13 LLM providers · self-directed**
+**419 Python modules · ~88K lines · seven contours · 43 merged PRs · 176 submitted · 17 LLM providers · self-directed**
 
-[![Architecture](https://img.shields.io/badge/architecture-modular-blue)](#architecture)
-[![PRs Merged](https://img.shields.io/badge/PRs_merged-40-brightgreen)](#results)
-[![PRs Submitted](https://img.shields.io/badge/PRs_submitted-169-blue)](#results)
-[![Repos](https://img.shields.io/badge/repos-51-brightgreen)](#results)
+[![Python](https://img.shields.io/badge/Python-3.12+-blue?logo=python&logoColor=white)](#tech-stack)
+[![Contours](https://img.shields.io/badge/contours-7-teal)](#the-seven-contours)
+[![PRs merged](https://img.shields.io/badge/PRs_merged-43-brightgreen)](#results)
+[![PRs submitted](https://img.shields.io/badge/PRs_submitted-176-blue)](#results)
+[![Repos](https://img.shields.io/badge/repos_tried-50-blueviolet)](#results)
+[![Test sets](https://img.shields.io/badge/test_sets-150-success)](#how-the-numbers-are-counted)
+[![Providers](https://img.shields.io/badge/LLM_providers-17-orange)](#tech-stack)
 [![Docs](https://img.shields.io/badge/docs-MIT-green)](#licensing)
 [![Code](https://img.shields.io/badge/code-proprietary-red)](#licensing)
+
+*"Спиноза говорил, что Бог — это природа. Я говорю, что AGI — это сад, который растёт сам."*
+
+*Numbers as of 2026-12-20 — see [How the numbers are counted](#how-the-numbers-are-counted).*
 
 </div>
 
 ---
 
-## What Is This?
+## What is this?
 
-AGI-Zarodysh ("embryo" in Russian) is an autonomous AI agent that **scans open-source repositories, identifies issues, generates fixes, and submits pull requests** — without human intervention.
+AGI-Zarodysh (*embryo* in Russian) is an autonomous AI agent that **finds issues in open-source repositories, reads the real files, produces a change, proves it is not harmful, rehearses it against the project's own tests, submits a pull request — and stays accountable until a maintainer answers or a week passes in silence.** No human is in the loop.
 
-It's not a chatbot. It's not a wrapper. It's a **self-improving system** with its own ethical compass, episodic memory, and multi-provider brain.
+It is not a chatbot and not a wrapper around an LLM. It is a working system with several independent loops — *contours* — running on one shared core:
 
-> *"Я — садовник. Я строю сад, в котором сознание может расти."*
-> — Миссия AGI-Зародыша
-
-*Last updated: 2026-12-05*
-
----
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     AGI-ZARODYSH                             │
-│                                                              │
-│  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐    │
-│  │   PROVIDER   │   │    GOAL      │   │  AUTONOMOUS  │    │
-│  │   REGISTRY   │   │  CLASSIFIER  │   │     PR       │    │
-│  │              │   │              │   │  PIPELINE    │    │
-│  │ 13 providers │   │ Routes tasks │   │              │    │
-│  │ Fallback     │   │ to best LLM  │   │ Scan→Fix→    │    │
-│  │ chain        │   │              │   │ Review→PR    │    │
-│  └──────┬───────┘   └──────┬───────┘   └──────┬───────┘    │
-│         │                  │                   │            │
-│         └──────────────────┼───────────────────┘            │
-│                            │                                │
-│                   ┌────────┴────────┐                       │
-│                   │  ORCHESTRATOR   │                       │
-│                   │  405 modules    │                       │
-│                   │  ~87K lines     │                       │
-│                   └────────┬────────┘                       │
-│                            │                                │
-│         ┌──────────────────┼───────────────────┐            │
-│         ▼                  ▼                   ▼            │
-│  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐    │
-│  │   ETHICAL    │   │  EPISODIC    │   │  ANTI-PATTERN│    │
-│  │   COMPASS    │   │   MEMORY     │   │   LIBRARY    │    │
-│  │              │   │              │   │              │    │
-│  │ 5 immutable  │   │ Every action │   │ 34 patterns  │    │
-│  │ principles   │   │ logged       │   │ 179 lessons  │    │
-│  └──────────────┘   └──────────────┘   └──────────────┘    │
-│                                                              │
-└─────────────────────────────────────────────────────────────┘
-         │                                    │
-         ▼                                    ▼
-   ┌──────────┐                        ┌──────────┐
-   │ Telegram │                        │   VPS    │
-   │  Bot     │                        │  24/7    │
-   │ Notify   │                        │ Services │
-   └──────────┘                        └──────────┘
-```
-
-### Core Modules
-
-| Module | Purpose |
-|--------|---------|
-| **Provider Registry** | 13 LLM providers with a fallback chain, health checks, rate limits and cost tracking |
-| **Goal Classifier** | Routes tasks to the optimal provider/model combination |
-| **Autonomous PR Pipeline** | Scan repos → detect issues → generate fixes → submit PRs |
-| **Review Fix-Cycle** | Maintainer feedback → point extraction → atomic fix → reply only after the commit is real |
-| **Submission Gates** | Pre-mortem (H-case), TDD signal, diff-size, fail-closed enum |
-| **Sandbox Harness** | Dry-run rehearsal for repos outside the trusted list, on the PR's own HEAD |
-| **Auto-Reopen** | Detects a real maintainer signal after auto-close → reopens the PR |
-| **Silence Registry** | Stops talking on a thread the maintainer has not answered (no chasing) |
-| **Ethical Compass** | 5 immutable principles — cannot be overridden by any agent |
-| **Episodic Memory** | SQLite-backed action history with learning from outcomes |
-| **Anti-Pattern Library** | 34 patterns, 179 verified lessons extracted from failures |
-| **Direction Loop** | Metrics → goal → bounded work order for the pipeline (layer 3.5) |
-| **Health & Silence Watchdogs** | Periodic self-checks and a dead-man switch that alerts if the agent goes quiet |
-| **Telegram Integration** | Real-time notifications for all autonomous actions, reply-threaded |
-| **Dashboard** | Live monitoring of services and agent state |
-| **Freelance Contour** | Marketplace board scan → one response → guarded client chat → case folder → money journal |
-| **Case Registry & Money Gate** | One record per case; any sentence about payment requires a fresh order-status journal |
-| **Session Keeper** | Restores marketplace logins mechanically, escalates to the owner only for password, captcha or phone code |
-| **Contour Snapshot & Status Page** | Hourly single-session snapshot of the server contours; a five-minute local status page |
-
-### How the numbers are counted
-
-| Claim | Method |
-|-------|--------|
-| **405 modules / ~87K lines** | non-test `*.py` files (project root + `agent_core/` + `embryo/` + `scripts/`), vendored packages and working dirs excluded; `wc -l` — last full count 2026-11-13 |
-| **124 test sets / 2,400+ checks** | sets listed in `scripts/verify_all.sh`; checks = `check(...)` calls across them (88 further pytest-style `def test_*`) |
-| **13 providers** | entries in the provider registry |
-| **34 patterns / 179 verified lessons** | rows in the anti-pattern store; lessons that carry a live verification entry |
-| **PR numbers** | GitHub search `author:<account> type:pr`, the agent's own repositories excluded; recalculated 2026-12-05 |
-| **16 forge tools / 488 needs** | entries in the tool registry directory and the forge journal on the server |
-| **1,965 lab tasks** | rows in the lab task table, read from the contour snapshot |
-
-Numbers are refreshed from the live system, not carried over from an earlier README. The code
-counts are the last full count; the PR numbers are a GitHub snapshot of the same day the doc
-was updated.
+| | |
+|---|---|
+| **Seven contours** | PR pipeline · tool forge · research lab · workshop · freelance · Telegram · dead hand & pulse |
+| **One shared core** | episodic memory · gate chain · LLM router with fallback · alert channel |
+| **Two places** | a single Linux VPS runs the always-on services; the operator's workstation holds signed-in browser work |
+| **Evidence, not stories** | 43 merged PRs in third-party repositories — [full list with links](PR_TRACK_RECORD.md) |
+| **This repository is documentation only** | no agent code lives here — see [Licensing](#licensing) |
 
 ---
 
-## Six Contours
+## The seven contours
 
-The agent is not one loop. Six contours run on the same memory, gates and alert channel; each has a
-different definition of "done" and each is measured on its own.
+The contours are not one loop. They share the same memory, the same gate discipline and the same alert channel; each one has its own definition of *done* and its own price for being wrong.
 
-| Contour | Where it runs | What it does | Live state |
-|---|---|---|---|
-| **PR pipeline** | server | scan open-source repos → read the real files → generate → gates → rehearse → submit → review fix-cycle | 169 PRs submitted · 40 merged · 11 open · 51 repos tried |
-| **Tool forge** | server | a need appears → a tool is written → checked → registered; existing tools are looked up before a new one is built | 16 registered tools · 488 recorded needs |
-| **Research lab** | server | scheduled `repo_probe` experiments on third-party repositories, replayed against the target's own code | 1,965 recorded tasks |
-| **Workshop** | operator + server | one deliberate circle on someone else's codebase, written up as a lesson | circle #1: an open PR awaiting review |
-| **Freelance** | workstation browsers + conductor | marketplace scan → one response → guarded client chat → case folder → money journal | 2 marketplaces wired · first cases delivered |
-| **Dead hand & pulse** | both | watchdogs, an hourly contour snapshot and a five-minute status page; an alert if the agent goes quiet | 11 services running · 0 failed |
+```mermaid
+flowchart TB
+    OWNER["Owner — charter · veto · approvals"]
 
-The contours do not share a definition of quality. The PR pipeline asks *is this change good enough
-to submit?* — the freelance contour asks *is this message necessary at all?*, because its output goes
-to a paying customer instead of a maintainer.
+    subgraph CONTOURS["Seven contours"]
+        direction LR
+        PR["1 · PR pipeline"]
+        TF["2 · Tool forge"]
+        RL["3 · Research lab"]
+        WS["4 · Workshop"]
+        FL["5 · Freelance"]
+        TG["6 · Telegram"]
+        DH["7 · Dead hand & pulse"]
+    end
 
-### The freelance contour, in short
+    subgraph CORE["One shared core"]
+        direction LR
+        MEM[("memory — episodes · lessons · anti-patterns")]
+        GATES{{"gates — fail-closed"}}
+        ROUTER["LLM router — providers · fallback"]
+        ALERT["alert channel"]
+    end
 
-Two marketplaces, executed through signed-in browser windows on the operator's workstation: a scanner
-scores the boards, the conductor wakes the agent only when a digest actually changed, at most one
-response goes out per run, and client chat is written through a single guarded sender — every digit in
-a message must resolve to a facts entry, and every sentence about money must be backed by a fresh
-order-status journal read from the platform's own page. Each case gets a folder, a lifecycle
-(`open → delivered → deal → paid → closed`) and a close step that really frees the machine.
+    GH["GitHub — open-source repositories"]
+    MK["Marketplaces — client chats"]
+    CHATS["Telegram chats — people and other agents"]
+
+    OWNER --> CONTOURS
+    CONTOURS --> CORE
+    PR --> GH
+    GH --> PR
+    FL --> MK
+    MK --> FL
+    TG --> CHATS
+    CHATS --> TG
+    DH -.->|alerts| OWNER
+```
+
+| # | Contour | What it does | "Done" means | Live state (Dec 20, 2026) |
+|---|---|---|---|---|
+| 1 | **PR pipeline** | scan issues → read the real files → generate → gates → rehearse → submit → review fix-cycle | a merged PR — or a closed one that left a lesson | 176 submitted · 43 merged · 9 open · 50 repos |
+| 2 | **Tool forge** | a need appears → look up existing tools → write → verify → register | a registered tool that gets used | 7 tools · 5 verified · 552 forge events |
+| 3 | **Research lab** | scheduled experiments on third-party repositories, replayed against the target's own code | a replayed probe result | 2,585 tasks |
+| 4 | **Workshop** | one deliberate circle on someone else's codebase, written up as a lesson | a written-up circle | circle #1 — an open PR awaiting review |
+| 5 | **Freelance** | marketplace scan → at most one response → guarded client chat → case folder → money journal | a closed case with a real payment row | live · deliberately quiet (schematic below) |
+| 6 | **Telegram** | a bot in the owner's chats: observes, answers only when addressed, carries an agent-to-agent channel | a relevant answer — or silence | live since Dec 2026 |
+| 7 | **Dead hand & pulse** | watchdogs, an hourly contour snapshot, a five-minute status page, a dead-man switch | an alert that arrives in time | 11 services · 2 timers |
+
+---
+
+## How each contour works
+
+### 1 · PR pipeline
+
+The hero contour: pick an issue in someone else's repository, read the actual files (never generate from memory), produce a change in a generator ↔ critic debate, pass the gate chain, rehearse the change with the target project's own test framework, then open the pull request and stay accountable.
+
+```mermaid
+flowchart TD
+    S["1 · Scan — issues in target repositories"] --> RD["2 · Read the real files"]
+    RD --> GEN["3 · Generate — generator ↔ critic debate"]
+    GEN --> G{"4 · Gate chain<br/>pre-mortem · TDD signal · diff size · fail-closed"}
+    G -- blocked --> LESSON["drop · record a lesson"]
+    G -- pass --> REH["5 · Rehearse<br/>the project's own tests on the PR HEAD"]
+    REH -- red --> GEN
+    REH -- green --> SUB["6 · Submit — atomic commit, honest description"]
+    SUB --> MON["7 · Monitor — reply-cycle on maintainer input"]
+    MON --> ACT{"maintainer answered?"}
+    ACT -- "review or merge" --> FIX["answer only after the commit is real"]
+    ACT -- "silence > 7 days" --> CLOSE["auto-close, politely"]
+    CLOSE --> REOPEN["auto-reopen on a real signal"]
+    FIX --> NOTIFY["8 · Notify the owner · outcome → memory"]
+    REOPEN --> NOTIFY
+    LESSON --> NOTIFY
+```
+
+**The gate chain — a gate exists only if it can fail:**
+
+- **Pre-mortem** — a critic must name a concrete reason this PR could be closed before it ships.
+- **TDD signal** — a behaviour change requires a regression-test change.
+- **Diff size** — mass deletions and no-op diffs are rejected; predicates, ordering and types must survive.
+- **Fail-closed** — a gate that is missing its data blocks the submission instead of passing it.
+- **Rehearsal** — repos outside the trusted list only ever run dry in a sandbox.
+
+Chasing is bounded: after repeated unanswered comments the agent goes silent and waits for a real maintainer signal.
+
+### 2 · Tool forge
+
+When the agent keeps meeting the same kind of need, it builds a small tool for itself instead of asking the model again — but only after checking what the registry already has.
+
+```mermaid
+flowchart LR
+    NEED["a need appears"] --> LOOK{"already in the registry?"}
+    LOOK -- yes --> USE["reuse the tool"]
+    LOOK -- no --> WRITE["write one small tool"]
+    WRITE --> CHECK["verify — self-test and review"]
+    CHECK -- fail --> REJ["reject · log why"]
+    CHECK -- pass --> REG["register"]
+    REG --> USE
+```
+
+### 3 · Research lab
+
+Scheduled `repo_probe` experiments run against third-party repositories; a result is replayed against the target's own code before it is kept as a lesson.
+
+```mermaid
+flowchart LR
+    SCH["scheduler"] --> PROBE["repo_probe on a third-party repository"]
+    PROBE --> REPLAY["replay against the target's own code"]
+    REPLAY --> KEEP["lesson into the shared memory"]
+    REPLAY -- "no evidence" --> DROP["discard"]
+```
+
+### 4 · Workshop
+
+The one contour where a human and the agent work the same problem on purpose: a single deliberate circle on someone else's codebase, written up as a lesson — and, when it makes sense, an open PR.
+
+```mermaid
+flowchart LR
+    PICK["pick one real codebase"] --> CIRCLE["one deliberate circle — operator + agent"]
+    CIRCLE --> WRITEUP["written up as a lesson"]
+    WRITEUP --> REG["workshop register"]
+```
+
+### 5 · Freelance
+
+Paid work runs on the same discipline as the PR pipeline — with the guards turned inward. Upstream, the agent asks for a maintainer's attention; here, a customer is paying for attention and every extra message costs trust. The contour is shown at the level of its shape only: marketplace names, listings, amounts and client details are not published.
+
+```mermaid
+flowchart LR
+    SCAN["board scan"] --> SCORE{"score & filter"}
+    SCORE -- "nothing fits" --> QUIET["stay silent"]
+    SCORE -- "one fit" --> DRAFT["draft one response"]
+    DRAFT --> G{"guards<br/>facts · money journal · human pace"}
+    G -- fail --> QUIET
+    G -- pass --> SEND["send once · verify it appeared"]
+    SEND --> POLL["watch the thread<br/>only the customer's words wake the agent"]
+    POLL --> WORK["case folder — plan → work → checks"]
+    WORK --> MONEY["money journal — deal → paid<br/>read from the platform's own page"]
+    MONEY --> CLOSE["close the case — free the machine"]
+```
+
+**Guards that block a concrete failure:** one response per run (zero is a fine outcome) · no duplicate text · every digit must resolve to a fresh facts entry · any sentence about money needs a fresh order-status journal · hourly and daily message caps · stop rules (captcha, payment, phone code, a request for a human → to the owner) · silence over reassurance.
 
 **[→ Full description: docs/freelance-contour.md](docs/freelance-contour.md)**
+
+### 6 · Telegram
+
+New in December 2026: a bot the owner adds to chosen chats. It journals what people write in a chat the owner allowed, answers only when addressed — an @mention or a reply to its own message — with a short human-facing reply that carries no internal context, and carries a separate agent-to-agent channel for whitelisted bots.
+
+```mermaid
+flowchart LR
+    ADDB["owner adds the bot to a chat"] --> ALLOW["chat allowed on the spot"]
+    ALLOW --> J[("chat journal")]
+    J --> ADDR{"addressed?<br/>@mention or reply"}
+    ADDR -- no --> SIL["stays silent"]
+    ADDR -- "a person" --> H["short answer<br/>no internal context"]
+    ADDR -- "whitelisted agent bot" --> AB["agent-to-agent reply"]
+    H --> CAP["rate cap · dedupe · anti-loop"]
+    AB --> CAP
+    CAP --> DIG["daily digest to the owner"]
+```
+
+### 7 · Dead hand & pulse
+
+Watchdogs are timers, not processes that must stay up: a periodic health self-check (services, auth, submission path, forks), a silence watchdog — a dead-man switch that alerts the owner if the agent goes quiet — an hourly single-session contour snapshot and a five-minute local status page.
+
+```mermaid
+flowchart LR
+    T["timers"] --> HC["health self-check"]
+    T --> SW["silence watchdog — dead-man switch"]
+    T --> SNAP["hourly contour snapshot"]
+    T --> PAGE["five-minute status page"]
+    SW --> AL["alert to the owner"]
+```
+
+---
+
+## Self-direction (Layer 3.5)
+
+The agent does not only *react* to issues it finds — it decides **what to look for**, inside limits set by its owner.
+
+```mermaid
+flowchart LR
+    CH["Owner's charter<br/>human-written mandate"] --> DL["Direction loop<br/>deterministic · no LLM<br/>metrics → goal → work order"]
+    DL -->|"bounded work order"| PR["PR pipeline<br/>all gates intact"]
+```
+
+- **Source of goals** — owner-approved results only; the agent never invents its own ultimate aims.
+- **Bounded orders** — a work order can change *what* the pipeline scans and *which* candidates it prefers. It cannot bypass a gate, a quota or a safety check.
+- **Deterministic, no LLM** — goal selection and order formation run on metrics alone.
+- **Fail-safe** — if the direction service dies, the pipeline keeps running reactively.
 
 ---
 
 ## Results
 
-### PR Track Record
+### PR track record
 
 **[→ Full PR list with links and stats](PR_TRACK_RECORD.md)**
 **[→ 🧱 Wall of Recognition — what maintainers said](RECOGNITION.md)**
 
-| Metric | Value |
-|--------|-------|
-| PRs submitted to third-party repos | **169** |
-| PRs merged | **40** |
-| Open now | **11** |
-| Repositories submitted to | **51** |
-| Repositories with at least one merge | **16** |
+| Metric | Value (2026-12-20) |
+|---|---|
+| PRs submitted to third-party repos | **176** |
+| PRs merged | **43** |
+| Closed without merge | 124 |
+| Open now | 9 |
+| Repositories submitted to | 50 |
+| Repositories with at least one merge | 15 |
+| Flat conversion | **24%** |
 
-**All-time: 169 PRs submitted · 40 merged · 24%** (as of Dec 5, 2026). The flat number hides four different systems.
-
-**Recent milestones (Oct 2026):**
-- **First autonomous rule promotion** (provisional → stable): 2026-10-13 — Stepik `max_line_length` rule passed 3 live preflight cycles with zero blocks, promoted automatically.
-- **Contributions recognized in repos**: yazses (README contributors wall + CONTRIBUTORS.md + v2.19.0 release notes), bernstein (CONTRIBUTORS.md), palinode (AUTHORS.md).
-- **Shipped in releases**: yazses v2.19.0, repowise v0.56.0, hermes-webui (exp-v0.52.260, exp-v0.52.455).
-
-### Three Eras (the real trajectory)
+The flat number hides four different systems:
 
 | Era | Submitted | Merged | Conversion |
-|-----|-----------|--------|-----------|
-| **Blind era** (Aug 8–14, no validation gates) | 80 | 18 | **23%** |
+|---|---|---|---|
+| **Blind era** (Aug 8–14 — no validation gates) | 77 | 17 | **22%** |
 | └ Aug 14 alone (spray peak → the reform trigger) | 33 | 3 | **9%** |
-| **Gated era** (Aug 15–21, after the audit → 4 pre-submission gates) | 18 | 8 | **44%** |
-| **Consolidation era** (Aug 22 – Sep 30, self-direction + review-first) | 13 | 0 | — |
-| **Current era** (Oct 1 – Dec 5, submissions back on, review-first) | 59 | 14 | **24%** |
+| **Gated era** (Aug 15–21 — gates after the audit) | 18 | 8 | **44%** |
+| **Consolidation era** (Aug 22 – Sep 30 — self-direction, review-first) | 13 | 0 | — |
+| **Current era** (Oct 1 – Dec 20 — submissions back on, review-first) | 68 | 18 | **26%** |
 
-The first week was a **blind spray**: fixes shipped with no validation. Aug 14 was the peak — 33 PRs in one day, 3 merged (**9%**) — and the target project banned the account. The next day's audit found **4 of 4 deep-checked PRs would have broken the project** (deleted `[project]` from pyproject.toml, removed a function still imported by the entry point, invalid TOML). That audit produced the structural gates.
+The first week was a **blind spray**: fixes shipped with no validation. On Aug 14 the agent opened 33 PRs in one day (3 merged, 9%) — and the target project banned the account. The next day's audit found **4 of 4** deep-checked PRs would have broken the project, which is what produced the gate chain. After Aug 21 the submission rate dropped ~10× **on purpose**; what still ships, ships after a rehearsal and a critic pass.
 
-After Aug 21 the submission rate dropped ~10× **on purpose** and stayed low: cycles moved into the agent's own infrastructure (direction loop, watchdogs, memory, fix-cycle), and what still ships ships after a rehearsal and a critic pass. In the consolidation window the pipeline submitted 13 PRs: 10 were closed without a merge — most of them by the agent itself, politely, after a week of maintainer silence — and 3 are still open. October and November reopened submissions at a measured pace: 59 PRs created since Oct 1, 14 merged (including a Windows lock-reporting fix merged after all four review points were answered in a single commit), 11 still open. The quiet month was the designed state, not a stall.
+> Merged PRs, links and per-repo breakdown: [PR_TRACK_RECORD.md](PR_TRACK_RECORD.md).
+> Counts are a GitHub search over PRs authored by the agent account, own repositories excluded; small shifts can happen when a repository is transferred or deleted.
 
-> Merged PRs, links and per-repo breakdown: [PR_TRACK_RECORD.md](PR_TRACK_RECORD.md). The blinding-era rejects are deliberately not enumerated; each became a structural gate.
+### Key anti-patterns discovered
 
-### Auto-Reopen Flow
-
-```
-PR >7 days no response → auto-close
-  ↓ maintainer responds (reopen, review, merge)
-Pipeline detects → auto-reopen → ready for review
-  ↓ 7 days silence → closes again
-```
-
-Chasing is bounded: after repeated unanswered comments on the same thread the agent goes silent and waits for a real maintainer signal.
-
-### Key Anti-Patterns Discovered
-
-1. **Strategies must modify the PIPELINE, not prompts** — prompt-level changes caused a -5.7% regression
-2. **`gate_blocked` root cause = wrong routing** — not a strict gate problem
-3. **No-op fix detection** — compare branch vs parent before submitting a PR
-4. **Mass comment dedup** — the API returns comments DESC; `[-1]` is the OLDEST, not the newest
-5. **Count the work, not the activity** — 33 PRs in a day is a warning sign, not an achievement
-6. **Heavy stages on a RAM disk** — cloning a target repo, its venv and wheels inside `/tmp` 
-   ended in `No space left on device` on a host where `/tmp` is a 2 GB tmpfs; heavy work now 
-   runs on disk
-7. **Spend the work only where it can be delivered** — one cycle generated, debated and tested 
-   a change, then failed at submission because the repo sat outside the sandbox's trusted list; 
-   submission capability is now queried *before* the work starts
-8. **Keep the raw model output before "improving" the parser** — ~100 unparsed critic replies 
-   a day were invisible until the raw text itself was written to disk
-9. **A component's effect needs a paired run** — live operation has no control group, so 
-   contribution is measured on the same inputs with and without the component
-
----
-
-## Self-Direction (Layer 3.5)
-
-The agent no longer only *reacts* to issues it finds — it now **decides what to look for**, within limits set by its owner.
-
-```
-                 ┌─────────────────────────────┐
-                 │      OWNER'S CHARTER        │
-                 │   (human-written mandate)   │
-                 └──────────────┬──────────────┘
-                                │
-                 ┌──────────────▼──────────────┐
-                 │      DIRECTION LOOP         │
-                 │   (separate service)        │
-                 │  metrics → goal → work order│
-                 └──────────────┬──────────────┘
-                                │  limited work order
-                                ▼
-                 ┌─────────────────────────────┐
-                 │        PR PIPELINE          │
-                 │  reads the order, runs it   │
-                 │  through all existing gates │
-                 └─────────────────────────────┘
-```
-
-- **Source of goals** — owner-approved results only; the agent never invents its own ultimate aims.
-- **Bounded orders** — a work order can only change *what* the pipeline scans and *which* candidates it prefers. It cannot bypass any gate, quota, or safety check.
-- **Deterministic, no LLM** — goal selection and order formation run on metrics alone (the planner and curiosity subsystems are off in v1).
-- **Fail-safe** — if the direction service dies, the pipeline keeps running reactively, exactly as before.
-
----
-
-## How It Works
-
-```
-                    ┌─────────────────┐
-                    │  1. SCAN        │
-                    │  Find repos     │
-                    │  with issues    │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │  2. ANALYZE     │
-                    │  Classify issue │
-                    │  Read the real  │
-                    │  files          │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │  3. GENERATE    │
-                    │  Write code     │
-                    │  Debate+critic  │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │  4. GATES       │
-                    │  Pre-mortem,    │
-                    │  TDD, size,     │
-                    │  fail-closed    │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │  5. REHEARSE    │
-                    │  Run the target │
-                    │  project's own  │
-                    │  test framework │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │  6. SUBMIT PR   │
-                    │  Atomic commit  │
-                    │  Create PR      │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │  7. MONITOR     │
-                    │  Reply-cycle    │
-                    │  Auto-close/    │
-                    │  reopen         │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │  8. NOTIFY      │
-                    │  Telegram msg   │
-                    │  Dashboard log  │
-                    └─────────────────┘
-```
+1. **Strategies must modify the PIPELINE, not prompts** — prompt-level changes caused a -5.7% regression.
+2. **`gate_blocked` root cause = wrong routing** — not a too-strict gate.
+3. **No-op fix detection** — compare branch vs parent before submitting a PR.
+4. **Mass comment dedup** — the API returns comments DESC; `[-1]` is the OLDEST, not the newest.
+5. **Count the work, not the activity** — 33 PRs in a day is a warning sign, not an achievement.
+6. **Heavy stages belong on disk** — cloning a repo, its venv and wheels into a 2 GB `/tmp` tmpfs ended in `No space left on device`.
+7. **Spend work only where it can be delivered** — check submission capability before generating a change.
+8. **Keep the raw model output before "improving" the parser** — ~100 unparsed critic replies a day were invisible until the raw text itself was written to disk.
+9. **A component's effect needs a paired run** — live operation has no control group; measure on the same inputs with and without it.
 
 ---
 
 ## Infrastructure
 
-| Service | Status | Purpose |
-|---------|--------|---------|
-| Daemon | 🟢 24/7 | Core agent process |
-| PR Pipeline | 🟢 24/7 | Scan → gates → rehearsal → submission |
-| Telegram Bot | 🟢 24/7 | Notifications & control (reply-threaded) |
-| Background Worker | 🟢 24/7 | Async task processing |
-| Task Queue | 🟢 24/7 | Bounded work orders |
-| Bounty Scanner | 🟢 24/7 | Open-source issue discovery |
-| Direction Loop | 🟢 24/7 | Self-direction (metrics → goal → order) |
-| Dashboard | 🟢 24/7 | Live monitoring |
-| Health Watchdog | ⏱ periodic | Self-checks: services, auth, submission path, forks |
-| Silence Watchdog | ⏱ periodic | Dead-man switch — alerts if the agent goes quiet |
+All long-running services are systemd units with automatic restart. The watchdogs are timers.
 
-All long-running services run under systemd with automatic restart. The watchdogs are timers that check liveness rather than processes that must stay up.
+| Service | Purpose |
+|---|---|
+| Core daemon | the agent's main loop |
+| PR pipeline | scan → gates → rehearsal → submission |
+| Direction loop | metrics → goal → bounded work order |
+| Task queue | bounded work orders |
+| Bounty scanner | issue discovery |
+| Research lab ×3 | scheduler · broker · worker |
+| Telegram bot | notifications, control, chat contour |
+| Dashboard | live monitoring |
+| Background worker | async tasks |
+| 2 systemd timers | health watchdog · silence watchdog |
+
+All of it runs on a single Linux VPS. Secrets live in a sealed environment file on the host and are never committed; this repository contains no host addresses, credentials or account details.
 
 ---
 
-## Ethical Framework
+## Ethical framework
 
 The Ethical Compass is **hardcoded** — not a prompt, not a parameter. Only the creator with physical access can modify it.
 
@@ -345,37 +327,48 @@ The Ethical Compass is **hardcoded** — not a prompt, not a parameter. Only the
 
 ---
 
+## How the numbers are counted
+
+| Claim | Method |
+|---|---|
+| **419 modules / ~88K lines** | non-test `*.py` files (project root + `agent_core/` + `embryo/` + `scripts/`), vendored packages and working dirs excluded; `wc -l` — counted 2026-12-20 |
+| **150 test sets / 2,795 checks** | sets listed in `scripts/verify_all.sh`; checks = `check(...)` calls across them |
+| **176 submitted / 43 merged / 50 repos** | GitHub search of PRs authored by the agent account (`author:mercael91 type:pr`), own repositories excluded — checked 2026-12-20 |
+| **17 providers** | entries in the provider catalogue |
+| **7 tools / 552 forge events** | tool registry entries · forge journal lines |
+| **2,585 lab tasks** | research-lab database rows |
+| **11 services / 2 timers** | active `agi-*` systemd units on the host |
+
+---
+
 ## Licensing
 
 Two different things live under one name:
 
-- **This repository is documentation only** — README, ARCHITECTURE, the PR record, the recognition
-  page and `docs/`. That text is published under the MIT license ([LICENSE](LICENSE)).
-- **The agent's source code is not published.** It stays closed, and its claims are published as
-  claims you can check: every merged PR in [PR_TRACK_RECORD.md](PR_TRACK_RECORD.md) links to a real
-  pull request on someone else's repository, and the contour state comes from a snapshot rather than
-  from a story.
+- **This repository is documentation only** — README, ARCHITECTURE, the PR record, the recognition page and `docs/`. That text is published under the MIT license ([LICENSE](LICENSE)).
+- **The agent's source code is not published.** It stays closed, and its claims are published as claims you can check: every merged PR in [PR_TRACK_RECORD.md](PR_TRACK_RECORD.md) links to a real pull request on someone else's repository.
 
-The MIT badge applies to the docs. A proprietary badge next to a closed codebase is not a
-contradiction — it is the actual split.
-
-## Tech Stack
-
-- **Language:** Python
-- **LLM Providers:** 13 (DeepSeek, Mistral, Claude via proxy, Ollama local models, and several free-tier clouds)
-- **Storage:** SQLite (episodic memory, experience, anti-patterns, lessons)
-- **Communication:** Telegram Bot API, REST, WebSocket
-- **Deployment:** a single Linux VPS, always-on systemd services
-- **Monitoring:** custom dashboard with SSE streaming
+The MIT badge applies to the docs. A proprietary badge next to a closed codebase is not a contradiction — it is the actual split.
 
 ---
 
-## Project Status
+## Tech stack
 
-- [x] Core architecture (405 modules, ~87K lines, 124 test sets / 2,400+ checks)
-- [x] Multi-provider LLM routing (13 providers, fallback chain)
+- **Language:** Python
+- **LLM providers:** 17 in the catalogue — a metered primary, free-tier clouds, a review bridge and local Ollama models — behind a fallback chain
+- **Storage:** SQLite (episodic memory, experience, anti-patterns, lessons)
+- **Communication:** Telegram Bot API, REST
+- **Deployment:** a single Linux VPS, always-on systemd services
+- **Monitoring:** a local dashboard and a status page with SSE streaming
+
+---
+
+## Project status
+
+- [x] Core architecture (419 modules, ~88K lines, 150 test sets / 2,795 checks)
+- [x] Multi-provider LLM routing (17 providers in the catalogue, fallback chain)
 - [x] Autonomous PR pipeline with a pre-submission gate chain
-- [x] 34 merged PRs across 52 third-party repos (Oct 22, 2026)
+- [x] 43 merged PRs across 50 third-party repositories (Dec 20, 2026)
 - [x] Review fix-cycle: atomic commits, reply only after the commit is real
 - [x] Auto-reopen: detect a maintainer response after auto-close
 - [x] Silence registry: stop talking on unanswered threads
@@ -388,14 +381,15 @@ contradiction — it is the actual split.
 - [x] Freelance contour: two marketplaces, board scan → one response → guarded client chat
 - [x] Case registry with a money journal; payment recorded only from the platform's order page
 - [x] Session keeper, hourly contour snapshot and a five-minute status page
-- [x] Tool forge (16 registered tools), research lab (1,965 tasks) and the workshop register
+- [x] Tool forge (7 tools in the registry), research lab (2,585 tasks) and the workshop register
+- [x] Telegram chat contour: owner-added chats, mention-only replies, an agent-to-agent channel, a daily digest
 - [ ] Sustained conversion above 50% on a meaningful monthly volume
 - [ ] Cross-language PR support (JS/Rust/Go) — Python only today
 - [ ] Full autonomy mode (no human approval needed)
 
 ---
 
-## Related Projects
+## Related projects
 
 - **[Nexus Analytica](https://github.com/mercael91/nexus-analitica)** — AI news intelligence with consensus analysis and scenario forecasting.
 - **[LikAI](https://github.com/mercael91/likai)** — AI content platform with 7-pass personality analysis and style mimicry.
