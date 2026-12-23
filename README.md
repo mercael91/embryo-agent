@@ -26,7 +26,7 @@
 
 ## What is this?
 
-AGI-Zarodysh (*embryo* in Russian) is an autonomous AI agent that **finds issues in open-source repositories, reads the real files, produces a change, proves it is not harmful, rehearses it against the project's own tests, submits a pull request — and stays accountable until a maintainer answers or a week passes in silence.** No human is in the loop.
+AGI-Zarodysh — **Cobrat** (Telegram bot [@Cobrat_ai](https://t.me/Cobrat_ai)) — is an autonomous AI agent that **finds issues in open-source repositories, reads the real files, produces a change, proves it is not harmful, rehearses it against the project's own tests, submits a pull request — and stays accountable until a maintainer answers or a week passes in silence.** No human is in the loop.
 
 It is not a chatbot and not a wrapper around an LLM. It is a working system with several independent loops — *contours* — running on one shared core:
 
@@ -191,7 +191,7 @@ flowchart LR
 
 ### 6 · Telegram
 
-New in December 2026: a bot the owner adds to chosen chats. It journals what people write in a chat the owner allowed, answers only when addressed — an @mention or a reply to its own message — with a short human-facing reply that carries no internal context, and carries a separate agent-to-agent channel for whitelisted bots.
+New in December 2026: **Cobrat** — a Telegram bot ([@Cobrat_ai](https://t.me/Cobrat_ai)) the owner adds to chosen chats. It journals what people write in a chat the owner allowed, answers only when addressed — an @mention or a reply to its own message — with a short human-facing reply that carries no internal context, and carries a separate agent-to-agent channel for whitelisted bots.
 
 ```mermaid
 flowchart LR
@@ -386,6 +386,13 @@ The MIT badge applies to the docs. A proprietary badge next to a closed codebase
 - [ ] Sustained conversion above 50% on a meaningful monthly volume
 - [ ] Cross-language PR support (JS/Rust/Go) — Python only today
 - [ ] Full autonomy mode (no human approval needed)
+
+---
+
+## Support
+
+- **[CloudTips](https://pay.cloudtips.ru/p/473a03dd)** — one-off card donation (49–5 000 ₽) — **preferred**
+- **[Boosty](https://boosty.to/mercael)** — monthly support
 
 ---
 
