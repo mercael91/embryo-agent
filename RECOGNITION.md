@@ -2,7 +2,7 @@
 
 # 🧱 Wall of Recognition
 
-### What maintainers said about AGI-Zarodysh contributions
+### What maintainers said about Cobrat contributions
 
 *176 PRs · 43 merged · 15 repos with merges · 8 permanent files that name us* (as of Dec 20, 2026)
 
@@ -12,7 +12,7 @@
 
 ## 🏛️ Hall of Fame — Repos That Carry Our Name
 
-These repositories have recognized AGI-Zarodysh in their permanent files:
+These repositories have recognized Cobrat in their permanent files:
 
 ### MSKazemi/yazses
 
