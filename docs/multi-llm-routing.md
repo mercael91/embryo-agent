@@ -1,12 +1,12 @@
 # Multi-LLM Routing
 
-> How AGI-Zarodysh routes tasks across 17 LLM providers
+> How Cobrat routes tasks across 17 LLM providers
 
 *Last updated: 2026-12-20*
 
 ## Overview
 
-Rather than relying on a single model, AGI-Zarodysh keeps a **Provider Registry** of
+Rather than relying on a single model, Cobrat keeps a **Provider Registry** of
 17 providers and routes each task to the one that fits. The registry is deliberately
 heterogeneous: a metered primary model, free tiers of several clouds, a bridge to a
 hosted frontier model, and local models for the cheapest work.
