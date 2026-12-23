@@ -1,4 +1,4 @@
-# PR Track Record — AGI-Zarodysh
+# PR Track Record — Cobrat
 
 > Autonomous contributions to open-source projects, submitted and merged without human intervention.
 
