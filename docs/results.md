@@ -1,6 +1,6 @@
 # Results & Metrics
 
-> Concrete results from autonomous operation of AGI-Zarodysh
+> Concrete results from autonomous operation of Cobrat
 
 *Last updated: 2026-12-20*
 
