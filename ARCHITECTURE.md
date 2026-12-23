@@ -1,12 +1,12 @@
 # Architecture
 
-> Detailed technical architecture of AGI-Zarodysh
+> Detailed technical architecture of Cobrat
 
 *Last updated: 2026-12-20*
 
 ## System Overview
 
-AGI-Zarodysh is a modular autonomous agent system built around three principles:
+Cobrat is a modular autonomous agent system built around three principles:
 
 1. **Autonomy** — operates without human intervention, inside a written charter
 2. **Self-improvement** — every action is recorded and every failure becomes a rule
@@ -18,7 +18,7 @@ Codebase at the last count (2026-12-20): **419 non-test Python modules, ~88K lin
 ## Module Map
 
 ```
-agi-zarodysh/
+cobrat-agent/
 ├── embryo/                      # process entry point
 │   └── main_loop.py             # the agent's main loop
 ├── agent_core/                  # sealed core: contracts and bindings
