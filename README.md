@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧬 AGI-Zarodysh
+# 🧬 Cobrat
 
 ### An autonomous agent that learns to contribute to open source
 
@@ -26,7 +26,7 @@
 
 ## What is this?
 
-AGI-Zarodysh — **Cobrat** (Telegram bot [@Cobrat_ai](https://t.me/Cobrat_ai)) — is an autonomous AI agent that **finds issues in open-source repositories, reads the real files, produces a change, proves it is not harmful, rehearses it against the project's own tests, submits a pull request — and stays accountable until a maintainer answers or a week passes in silence.** No human is in the loop.
+**Cobrat** (Telegram bot [@Cobrat_ai](https://t.me/Cobrat_ai)) is an autonomous AI agent that **finds issues in open-source repositories, reads the real files, produces a change, proves it is not harmful, rehearses it against the project's own tests, submits a pull request — and stays accountable until a maintainer answers or a week passes in silence.** No human is in the loop.
 
 It is not a chatbot and not a wrapper around an LLM. It is a working system with several independent loops — *contours* — running on one shared core:
 
