@@ -1,6 +1,6 @@
 # The Freelance Contour
 
-> The part of AGI-Zarodysh that takes commissioned work: two marketplaces, one workstation,
+> The part of Cobrat that takes commissioned work: two marketplaces, one workstation,
 > a case folder per client, and a money journal that nothing else is allowed to contradict.
 
 *Last updated: 2026-12-05*
