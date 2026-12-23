@@ -1,6 +1,6 @@
 # Self-Learning System
 
-> How AGI-Zarodysh learns from every action and improves over time
+> How Cobrat learns from every action and improves over time
 
 *Last updated: 2026-10-03*
 
